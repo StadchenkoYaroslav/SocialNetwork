@@ -1,19 +1,79 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}World IT{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
     {% block links %}{% endblock %}
-    <link rel="preload" href="{% static 'font/GTWalsheimPro-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{% static 'font/GTWalsheimPro-Bold.woff2' %}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{% static 'font/GTWalsheimPro-Medium.woff2' %}" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+    <header class="topbar">
+        <a href="{% url 'main' %}" class="logo-link">
+            <img src="{% static 'images/logo.png' %}" alt="WORLD IT" class="logo">
+        </a>
+
+
+        <div class="header-container">
+            <nav class="navigation">
+                <a href="{% url 'main' %}#home" class="nav-item">
+                    <img src="{% static 'images/home.png' %}" alt="Home" class="nav-icon">
+                    Головна
+                </a>
+            
+                <a href="{% url 'main' %}#publications" class="nav-item">
+                    <img src="{% static 'images/publications.png' %}" alt="Publications" class="nav-icon">
+                    Мої публікації
+                </a>
+            
+                <a href="{% url 'main' %}#friends" class="nav-item">
+                    <img src="{% static 'images/friends.png' %}" alt="Friends" class="nav-icon">
+                    Друзі
+                </a>
+            
+                <a href="{% url 'main' %}#chat" class="nav-item">
+                    <img src="{% static 'images/chat.png' %}" alt="Chat" class="nav-icon">
+                    Чати
+                </a>
+            
+                <a href="{% url 'main' %}#settings" class="nav-item">
+                    <img src="{% static 'images/settings.png' %}" alt="Settings" class="nav-icon">
+                    Налаштування
+                </a>
+            </nav>
+            <form class="logout-form" action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">
+                <img src="{% static 'images/logout.png' %}" alt="Logout" class="logout-icon">
+            </button>
+        </form>
+        </div>
+
+        
+    </header>
+
+    <div class="page-layout">
+        <aside class="profile-card">
+            <div class="avatar">
+                <img src="{% static 'images/static-user-foto.png' %}" alt="Avatar" class="avatar-image">
+            </div>
+            <h2>Lina Li</h2>
+            <p>@thelili</p>
+
+            <div class="stats">
+                <span><b>566</b>Дописи</span>
+                <span><b>12.1K</b>Читачі</span>
+                <span><b>222</b>Друзі</span>
+            </div>
+        </aside>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
     </div>
-    {% block content %}{% endblock %}
-    
+
     {% block scripts %}{% endblock %}
 </body>
 </html>

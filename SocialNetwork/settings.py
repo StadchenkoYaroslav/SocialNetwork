@@ -104,7 +104,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'uk'
 
 TIME_ZONE = 'UTC'
 
@@ -138,5 +138,5 @@ EMAIL_USE_SSL = False
 
 AUTH_USER_MODEL = "user_app.User"
 
-
-
+MEDIA_URL = "/images/"
+MEDIA_ROOT = BASE_DIR / "images"

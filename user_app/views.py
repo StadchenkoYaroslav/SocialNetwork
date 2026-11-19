@@ -1,93 +1,125 @@
-from django.shortcuts import render , redirect
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+
+from django.shortcuts import render, redirect
 from django.views.generic import *
-from django.urls import reverse_lazy
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth import login
-from .models import VerifyCode
 from django.conf import settings
 from django.core.mail import send_mail
-from .forms import *
 from django.http import JsonResponse
-# Create your views here.
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+from .models import VerifyCode
+from .forms import *
+
 
 class RegistrationView(CreateView):
     form_class = RegisterForm
-    
+
     def form_valid(self, form):
         user = form.save(commit=False)
         user.is_active = False
         user.save()
-        
-        verify_code = VerifyCode.objects.create(code = 0, user = user)
+
+        verify_code = VerifyCode.objects.create(
+            code=0,
+            user=user
+        )
         verify_code.generate_code()
-        print(user.email)
+
         send_mail(
-            subject="Verify code", 
+            subject="Verify code",
             message=f"Your code: {verify_code.code}",
             from_email=settings.EMAIL_HOST_USER,
             recipient_list=[user.email],
             fail_silently=True
         )
+
         self.request.session["email"] = user.email
-        
-        return JsonResponse({"success": True, "email": user.email})
-    
+
+        return JsonResponse({
+            "success": True,
+            "email": user.email
+        })
+
     def form_invalid(self, form):
         return JsonResponse({
             "success": False,
             "errors": form.errors.get_json_data()
         })
-    
-    
+
+
 class CustomLoginView(LoginView):
     form_class = LoginForm
+
     def form_valid(self, form):
         user = form.get_user()
-        
+
         if not user.is_active:
-            form.add_error("general", "Користувач не активний, пiдтвердiть пошту")
+            form.add_error(
+                None,
+                "Користувач не активний. Підтвердіть електронну пошту."
+            )
             return self.form_invalid(form)
-        login(request = self.request, user=user)
+
+        login(request=self.request, user=user)
+
         return JsonResponse({"success": True})
-    
+
     def form_invalid(self, form):
-        return JsonResponse({"success": False, "errors": form.errors})
-    
-    
+        return JsonResponse({
+            "success": False,
+            "errors": form.errors.get_json_data()
+        })
+
+
 class VerifyCodeView(FormView):
     form_class = VerifyCodeForm
 
-    def form_valid(self, form: VerifyCodeForm):
+    def form_valid(self, form):
         code = form.cleaned_data.get("code")
-        verify_code = VerifyCode.objects.filter(code = code).first()
-        
+
+        verify_code = VerifyCode.objects.filter(
+            code=code
+        ).first()
+
         if verify_code and verify_code.is_valid():
             verify_code.user.is_active = True
             verify_code.user.save()
-            self.request.session.pop("email")
+
+            self.request.session.pop("email", None)
             verify_code.delete()
+
             return JsonResponse({"success": True})
-        else:
-            form.add_error("code", "Такого коду не існує, або його час вичерапно.")
-            return self.form_invalid(form)
-        
+
+        form.add_error(
+            "code",
+            "Такого коду не існує або термін його дії закінчився."
+        )
+
+        return self.form_invalid(form)
+
     def form_invalid(self, form):
-        return JsonResponse({"success": False, "errors": form.errors})
+        return JsonResponse({
+            "success": False,
+            "errors": form.errors.get_json_data()
+        })
+
 
 class AuthView(TemplateView):
     template_name = "user_app/auth.html"
 
     def get_context_data(self, **kwargs):
-        email= self.request.session.get('email')
-        current_form = 'register'
+        email = self.request.session.get("email")
+        current_form = "register"
+
         if email:
-            user = User.objects.filter(email = email).first()
+            user = User.objects.filter(email=email).first()
+
             if user and not user.is_active:
-                current_form = 'verify_code'
+                current_form = "verify_code"
             else:
-                self.request.session.pop("email")
-        
+                self.request.session.pop("email", None)
+
         context = {
             "register_form": RegisterForm(),
             "login_form": LoginForm(),
@@ -95,7 +127,10 @@ class AuthView(TemplateView):
             "current_form": current_form,
             "email": email
         }
+
         return context
-        
-class MainView(TemplateView):
+
+
+class MainView(LoginRequiredMixin, TemplateView):
     template_name = "user_app/main.html"
+    login_url = "auth"
