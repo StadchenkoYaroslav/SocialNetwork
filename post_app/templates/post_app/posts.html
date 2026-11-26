@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Posts</h1>
+    <button id="createPostButton" type="button">Create post</button>
+</div>
+
+<div class="posts-container">
+
+    {% for post in posts %}
+
+        <article class="post-card">
+
+            <h2>{{ post.title }}</h2>
+
+            <p class="post-topic">{{ post.topic }}</p>
+
+            <p class="post-content">{{ post.content }}</p>
+
+            <div class="post-tags">
+                {% for tag in post.tags.all %}
+                    <span class="post-tag">
+                        {{ tag.name }}
+                    </span>
+                {% endfor %}
+            </div>
+            
+            <div class="post-images" data-count="{{ post.images.count }}">
+                {% for image in post.images.all %}
+                    <img src="{{ image.compressed_image.url }}" alt="Зображення публікації">
+                {% endfor %}
+</div>
+            
+        </article>
+
+    {% empty %}
+
+        <p>Поки що немає публікацій.</p>
+
+    {% endfor %}
+
+</div>
+
+{% include 'post_app/create_post.html' %}
+
+{% endblock %}
+
+
+{% block aside %}
+    {% include 'user_info.html' %}
+{% endblock %}
+
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'post_app/css/post.css' %}">
+{% endblock %}
+
+
+{% block scripts %}
+    <script src="{% static 'post_app/js/create_post.js' %}"></script>
+{% endblock %}

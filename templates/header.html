@@ -1,0 +1,37 @@
+{% load static %}
+
+ {# Щоб в html отримати url назву сторінки -> request.resolver_match.url_name  #}
+
+<div class = "header-content">  
+    <img id = "logo" src = "{% static 'img/logo.svg' %}">
+    <nav>
+        <a href="{% url 'main' %}" class = 'link {% if request.resolver_match.url_name == "main" %}active-link{% endif %}'>
+            <img src = "{% static 'img/main.svg' %}">
+            Головна
+        </a>
+        <a href="{% url 'my_posts' %}" class = 'link {% if request.resolver_match.url_name == "my_posts" %}active-link{% endif %}'>
+            <img src = "{% static 'img/posts.svg' %}">
+            Мої публікації
+        </a>
+        <a href="{% url 'main' %}" class = 'link {% if request.resolver_match.url_name == "friends" %}active-link{% endif %}'>
+            <img src = "{% static 'img/friends.svg' %}">
+            Друзі
+        </a>
+        <a href="{% url 'main' %}" class = 'link {% if request.resolver_match.url_name == "chat" %}active-link{% endif %}'>
+            <img src = "{% static 'img/chat.svg' %}">
+            Чати
+        </a>
+        <a href="{% url 'main' %}" class = 'link {% if request.resolver_match.url_name == "settings" %}active-link{% endif %}'>
+            <img src = "{% static 'img/settings.svg' %}">
+            Налаштування
+        </a>
+
+        <form action="{% url 'logout' %}" method = "post" id = "logoutForm">
+            {% csrf_token%}
+            <button>
+                <img src = "{% static 'img/logout.svg' %}">                
+                Вихід
+            </button>
+        </form>
+    </nav>
+</div>
