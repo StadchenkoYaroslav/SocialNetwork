@@ -4,9 +4,40 @@
 
 {% block content %}
 
-<div class="card">
-    <h1>Posts</h1>
-    <button id="createPostButton" type="button">Create post</button>
+<div class="create-post-preview">
+
+    <div class="create-post-preview__input">
+        <textarea
+            id="postPreviewContent"
+            placeholder="Текст публікації"
+        ></textarea>
+
+
+    </div>
+
+    <div class="create-post-preview__actions">
+
+        <button
+            type="button"
+            class="create-post-preview__emoji"
+            aria-label="Емодзі"
+        >
+            <img
+                src="{% static 'post_app/img/emoji.png' %}"
+                alt="Емодзі"
+            >
+        </button>
+
+        <button
+            type="button"
+            class="create-post-preview__button"
+            id="createPostButton"
+        >
+            Перейти до оформлення
+        </button>
+
+    </div>
+
 </div>
 
 <div class="posts-container">
