@@ -167,6 +167,7 @@ newTagInput.addEventListener("input", () => {
             const trashIcon = document.createElement("img");
             trashIcon.src = "/static/post_app/img/del.png";
             trashIcon.alt = "";
+            trashIcon.classList.add("trash-icon");
 
             removeButton.appendChild(trashIcon);
 

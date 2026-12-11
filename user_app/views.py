@@ -10,6 +10,10 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .models import VerifyCode
 from .forms import *
+from post_app.models import Post, Tag
+
+from django.core.paginator import Paginator
+from django.template.loader import render_to_string
 
 
 class RegistrationView(CreateView):
@@ -134,3 +138,50 @@ class AuthView(TemplateView):
 class MainView(LoginRequiredMixin, TemplateView):
     template_name = "user_app/main.html"
     login_url = "auth"
+
+    def get_posts(self):
+        return (
+            Post.objects
+            .select_related("author")
+            .prefetch_related("tags", "images", "links")
+            .order_by("-id")
+        )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context["tags"] = Tag.objects.all()[:10]
+
+        paginator = Paginator(self.get_posts(), 10)
+        page_obj = paginator.get_page(1)
+
+        context["posts"] = page_obj.object_list
+
+        return context
+
+    def get(self, request, *args, **kwargs):
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            page_number = request.GET.get("page", "1")
+
+            if not page_number.isdigit():
+                return JsonResponse({"success": False})
+
+            paginator = Paginator(self.get_posts(), 10)
+
+            if int(page_number) < 1 or int(page_number) > paginator.num_pages:
+                return JsonResponse({"success": False})
+
+            page_obj = paginator.page(page_number)
+
+            html = render_to_string(
+                "post_app/post_list.html",
+                {"posts": page_obj},
+                request=request
+            )
+
+            return JsonResponse({
+                "success": True,
+                "html": html
+            })
+
+        return super().get(request, *args, **kwargs)

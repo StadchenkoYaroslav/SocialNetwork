@@ -1,3 +1,4 @@
+
 .hidden{
     display: none;
 }
@@ -7,7 +8,6 @@
     border: 2px solid black;
     border-radius: 5px;
     cursor: pointer;
-
 }
 
 .active-tag{
@@ -21,102 +21,8 @@
     margin-top: 20px;
 }
 
-.post-card {
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    background: white;
-}
-
-.post-card h2 {
-    margin: 0 0 10px;
-}
-
-.post-topic {
-    color: #777;
-}
-
-.post-content {
-    white-space: pre-wrap;
-}
-
-.post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-}
-
-.post-tag {
-    padding: 5px 10px;
-    border-radius: 15px;
-    background: #eee;
-}
-
-.post-author {
-    margin-top: 15px;
-    color: #777;
-    font-size: 13px;
-}
 
 
-.post-images {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px;
-    margin-top: 10px;
-    overflow: hidden;
-    border-radius: 10px;
-}
-
-.post-card img {
-    display: block;
-    width: 180px;
-    height: 180px;
-    object-fit: cover;
-}
-
-/* Одно фото занимает всю ширину публикации */
-.post-images[data-count="1"] img {
-    grid-column: span 6;
-    height: 220px;
-}
-
-/* Два фото в ряд */
-.post-images[data-count="2"] img,
-.post-images[data-count="4"] img {
-    grid-column: span 3;
-}
-
-/* Для четырёх фото — по два в ряд */
-.post-images[data-count="4"] img {
-    height: 150px;
-}
-
-/* Для пяти фото: два сверху, три снизу */
-.post-images[data-count="5"] img:nth-child(-n + 2) {
-    grid-column: span 3;
-}
-
-.post-images[data-count="5"] img:nth-child(n + 3) {
-    grid-column: span 2;
-}
-
-/* Для семи фото: два, затем три, затем два */
-.post-images[data-count="7"] img:nth-child(-n + 2),
-.post-images[data-count="7"] img:nth-child(n + 6) {
-    grid-column: span 3;
-}
-
-@media (max-width: 600px) {
-    .post-images img {
-        height: 110px;
-    }
-
-    .post-images[data-count="1"] img {
-        height: 200px;
-    }
-}
 .image-container {
     display: flex;
     flex-wrap: wrap;
@@ -143,6 +49,7 @@
     right: 3px;
     cursor: pointer;
 }
+
 /* Модальне вікно створення поста */
 
 /* Модальне вікно створення публікації */
@@ -394,6 +301,7 @@
         padding: 20px 16px;
     }
 }
+
 /* Ссылки: новые поля располагаются под первым */
 #createPostForm .links-container {
     display: grid;
@@ -441,46 +349,37 @@
     object-fit: contain;
 }
 
-
 /* Крестик скрыт, пока дополнительных ссылок нет */
 #createPostForm .links-container #removeLink.hidden {
     display: none !important;
 }
 
 /* Контейнер создания публикации */
-
 .create-post-preview {
     position: relative;
-
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     flex-shrink: 0;
-
     box-sizing: border-box;
     width: 100%;
     max-width: none;
     align-self: flex-end;
-
     height: 120px;
     padding: 16px;
     gap: 10px;
-
     background-color: #FFFFFF;
     border: 1px solid #CDCED2;
     border-radius: 10px;
 }
 
-
 /* Поле ввода текста */
-
 .create-post-preview__input {
     position: relative;
     display: flex;
     flex: 1;
     min-height: 0;
     align-items: flex-start;
-
     width: 100%;
     gap: 8px;
 }
@@ -490,16 +389,12 @@
     width: 100%;
     height: 100%;
     min-height: 22px;
-
     padding: 0;
-
     border: none;
     outline: none;
     resize: none;
-
     background: transparent;
     color: #292532;
-
     font-family: inherit;
     font-size: 14px;
 }
@@ -512,43 +407,33 @@
     position: absolute;
     top: 0;
     right: 0;
-
     color: #C9B4D9;
     font-size: 25px;
     line-height: 1;
 }
 
-
 /* Нижний контейнер с кнопками */
-
 .create-post-preview__actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-
     width: 100%;
     height: 40px;
     gap: 10px;
 }
 
-
 /* Кнопка эмодзи */
-
 .create-post-preview__emoji {
     display: flex;
     flex: 0 0 40px;
     align-items: center;
     justify-content: center;
-
     box-sizing: border-box;
     width: 40px;
     height: 40px;
-
     padding: 10px;
-
     border: 1px solid #543C52;
     border-radius: 190px;
-
     background: #FFFFFF;
     cursor: pointer;
 }
@@ -560,30 +445,22 @@
     object-fit: contain;
 }
 
-
 /* Кнопка перехода к оформлению */
-
 .create-post-preview__button {
     display: flex;
     align-items: center;
     justify-content: center;
-
     height: 40px;
     padding: 0 16px;
-
     border: none;
     border-radius: 190px;
-
     background: #543C52;
     color: #FFFFFF;
-
     font-family: inherit;
     font-size: 12px;
     font-weight: 500;
-
     white-space: nowrap;
     cursor: pointer;
-
     transition: background 0.2s;
 }
 
@@ -591,9 +468,7 @@
     background: #402D3E;
 }
 
-
 /* Адаптация под небольшие экраны */
-
 @media (max-width: 600px) {
     .create-post-preview {
         width: 100%;
@@ -604,6 +479,7 @@
         font-size: 11px;
     }
 }
+
 #createPostForm #newTagContainer {
     display: flex;
     align-items: center;
@@ -623,7 +499,9 @@
 #createPostForm #acceptTag {
     margin-left: auto;
     flex-shrink: 0;
-}#createPostForm #acceptTag {
+}
+
+#createPostForm #acceptTag {
     background-color: #543C52;
     color: #FFFFFF;
     border: 1px solid #543C52;
@@ -636,6 +514,7 @@
 #createPostForm #acceptTag:hover {
     background-color: #402D3E;
 }
+
 .post-modal__actions {
     display: flex;
     align-items: center;
@@ -655,10 +534,11 @@
 }
 
 .post-modal__image-button img {
-    width:36px;
-    height:36px;
+    width: 36px;
+    height: 36px;
     object-fit: contain;
 }
+
 .post-modal__emoji-button {
     background: transparent;
 }
@@ -672,6 +552,7 @@
 .post-modal__emoji-button:hover {
     opacity: 0.75;
 }
+
 .image-preview {
     position: relative;
     overflow: hidden;
@@ -682,11 +563,11 @@
     position: absolute;
     top: 5px;
     right: 5px;
-    width: 20px;
-    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 24px;
+    height: 24px;
     padding: 0;
     border: 1px solid #543C52;
     border-radius: 50%;
@@ -694,8 +575,431 @@
     cursor: pointer;
 }
 
-.image-delete-button img {
-    width: 13px;
-    height: 13px;
+.image-preview .image-delete-button .trash-icon {
+    width: 1px;
+    height: 1px;
     object-fit: contain;
+    border-radius: 0;
 }
+
+/* Превью фото в форме публикации: 3, затем 2 */
+#createPostForm #imagePreviewContainer {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+}
+
+#createPostForm #imagePreviewContainer .image-preview {
+    grid-column: span 2;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    aspect-ratio: 0.8;
+}
+
+#createPostForm #imagePreviewContainer .image-preview:nth-child(5n + 4),
+#createPostForm #imagePreviewContainer .image-preview:nth-child(5n + 5) {
+    grid-column: span 3;
+}
+
+#createPostForm #imagePreviewContainer .image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 480px) {
+    #createPostForm #imagePreviewContainer {
+        gap: 6px;
+    }
+}
+
+#loadPostLine {
+    width: 100%;
+    height: 0px;
+}
+
+#postList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ==========================================
+   POST IMAGES — GRID 2 / 3 / 2 / 3
+========================================== */
+
+.post-card .post-images {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.post-card .post-images img {
+    display: block;
+    grid-column: span 2;
+    width: 100%;
+    height: 180px;
+    min-width: 0;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Одно фото */
+.post-card .post-images[data-count="1"] img {
+    grid-column: span 6;
+    height: 300px;
+}
+
+/* Два фото */
+.post-card .post-images[data-count="2"] img {
+    grid-column: span 3;
+}
+
+/* Повторяющаяся сетка 2–3–2–3 */
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 1),
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 2),
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 6),
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 7) {
+    grid-column: span 3;
+}
+
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 3),
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 4),
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 5),
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 8),
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 9),
+.post-card .post-images:not([data-count="1"]):not([data-count="2"]) img:nth-child(10n + 10) {
+    grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+    .post-card .post-images {
+        gap: 5px;
+    }
+
+    .post-card .post-images img {
+        height: 120px;
+    }
+
+    .post-card .post-images[data-count="1"] img {
+        height: 220px;
+    }
+}
+
+/* Увеличенная высота фотографий в публикациях */
+.post-card .post-images img {
+    height: 250px !important;
+    object-fit: cover;
+}
+
+/* Одно фото */
+.post-card .post-images[data-count="1"] img {
+    height: 350px !important;
+}
+
+/* Мобильные устройства */
+@media (max-width: 600px) {
+    .post-card .post-images img {
+        height: 170px !important;
+    }
+
+    .post-card .post-images[data-count="1"] img {
+        height: 250px !important;
+    }
+}
+
+/* =====================================
+   WORLD IT — SOCIAL MEDIA POST
+===================================== */
+
+.post-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #fff;
+    border: 1px solid #e2e0e5;
+    border-radius: 12px;
+}
+
+/* HEADER */
+
+.post-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+}
+
+.post-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -16px;
+    width: calc(100% + 32px);
+    height: 1px;
+    background: #e2e0e5;
+}
+
+/* AVATAR */
+
+.post-avatar {
+    display: block;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* AUTHOR NAME */
+
+.post-author-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-author-name {
+    font-family: 'GT Walsheim Pro', sans-serif;
+    color: #292532;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'GT Walsheim', sans-serif;
+}
+
+/* POST BODY */
+
+.post-body {
+    margin-bottom: 12px;
+}
+
+.post-title {
+    margin: 0 0 7px;
+    color: #292532  ;
+    font-size: 19px;
+    font-weight: 500;
+    
+    font-family: 'GT Walsheim', sans-serif;
+}
+
+.post-topic {
+    margin-bottom: 7px;
+    color: #777;
+    font-size: 13px;
+
+    font-family: 'GT Walsheim', sans-serif;
+}
+
+.post-content {
+    margin: 0;
+    color: #292532;
+    font-size: 14px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-weight: 400;
+    font-family: 'GT Walsheim', sans-serif;
+}
+
+/* LINKS */
+
+.post-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 12px;
+    
+}
+
+.post-links a {
+    color: #543C8A;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+/* TAGS */
+
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.post-tag {
+    padding: 0;
+    
+    
+    color: #543C52;
+    font-size: 12px;
+}
+
+/* IMAGE GALLERY */
+
+.post-card .post-images {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+    margin-top: 14px;
+    overflow: hidden;
+}
+
+.post-card .post-images .post-image {
+    display: block;
+    width: 100%;
+    height: 250px;
+    min-width: 0;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+/* 1 IMAGE */
+
+.post-images[data-count="1"] .post-image {
+    grid-column: span 6;
+    height: 350px;
+}
+
+/* 2 IMAGES */
+
+.post-images[data-count="2"] .post-image {
+    grid-column: span 3;
+}
+
+/* 3 IMAGES */
+
+.post-images[data-count="3"] .post-image {
+    grid-column: span 2;
+}
+
+/* 4 IMAGES */
+
+.post-images[data-count="4"] .post-image {
+    grid-column: span 3;
+}
+
+/* 5 IMAGES: 2 + 3 */
+
+.post-images[data-count="5"] .post-image:nth-child(-n+2) {
+    grid-column: span 3;
+}
+
+.post-images[data-count="5"] .post-image:nth-child(n+3) {
+    grid-column: span 2;
+}
+
+/* 6+ IMAGES: REPEATING 2 + 3 */
+
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+1),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+2),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+6),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+7) {
+    grid-column: span 3;
+}
+
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+3),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+4),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+5),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+8),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+9),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+10) {
+    grid-column: span 2;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .post-card {
+        padding: 12px;
+    }
+
+    .post-card .post-images {
+        gap: 5px;
+    }
+
+    .post-card .post-images .post-image {
+        height: 170px;
+    }
+
+    .post-images[data-count="1"] .post-image {
+        height: 250px;
+    }
+
+    .post-title {
+        font-size: 17px;
+    }
+}
+
+
+#createPostForm #imagePreviewContainer .image-preview .image-delete-button img.trash-icon {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 13px;
+    min-height: 13px;
+    object-fit: contain;
+    border-radius: 0;
+}
+/* Разделительная линия под шапкой автора */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.post-body {
+    padding: 0;
+    margin: 0;
+    border-bottom: 0;
+}
+
+.post-title {
+    margin: 0 0 6px;
+    padding: 0;
+    border: 0;
+}
+
+.post-topic,
+.post-content {
+    margin: 0;
+    padding: 0;
+}
+
+.post-tags {
+    margin-top: 0;
+    padding: 1px;
+}
+
+
+
+
+/* Внизу значки */
+.post-stats {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 10px;
+}
+
+.post-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #333;
+    font-size: 12px;
+}
+
+

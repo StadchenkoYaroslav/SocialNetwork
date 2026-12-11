@@ -5,6 +5,8 @@ from django.http import JsonResponse
 from django import forms
 from django.db import transaction
 from django.core.files.base import ContentFile
+from django.core.paginator import Paginator
+from django.template.loader import render_to_string
 
 from PIL import Image
 from io import BytesIO
@@ -150,15 +152,53 @@ class PostView(LoginRequiredMixin, TemplateView):
 
         context["tags"] = Tag.objects.all()[:10]
 
-        context["posts"] = (
+        posts = (
             Post.objects
+            .filter(author=self.request.user)
             .select_related("author")
             .prefetch_related("tags", "images")
             .order_by("-id")
         )
 
+        paginator = Paginator(posts, 10)
+        page_number = self.request.GET.get("page", 1)
+        page_obj = paginator.get_page(page_number)
+
+        context["posts"] = page_obj.object_list
+
         return context
 
+    def get(self, request, *args, **kwargs):
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            page_number = request.GET.get("page", 1)
+
+            posts = (
+                Post.objects
+                .filter(author=request.user)
+                .select_related("author")
+                .prefetch_related("tags", "images")
+                .order_by("-id")
+            )
+
+            paginator = Paginator(posts, 10)
+
+            if int(page_number) > paginator.num_pages:
+                return JsonResponse({"success": False})
+
+            post_list = paginator.get_page(page_number)
+
+            html = render_to_string(
+                "post_app/post_list.html",
+                {"posts": post_list},
+                request=request
+            )
+
+            return JsonResponse({
+                "success": True,
+                "html": html
+            })
+
+        return super().get(request, *args, **kwargs)
 
 class CreatePostView(LoginRequiredMixin, CreateView):
     form_class = PostForm

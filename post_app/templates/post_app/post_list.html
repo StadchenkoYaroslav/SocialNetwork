@@ -1,0 +1,95 @@
+{% load static %}
+
+{% for post in posts %}
+<article class="post-card">
+
+<!-- Шапка публикации -->
+<div class="post-header">
+
+    <img
+        class="post-avatar"
+        src="{% static 'img/test_avatar.png' %}"
+        alt="Lina Li"
+    >
+
+    <div class="post-author-info">
+        <div class="post-author-name">Lina Li</div>
+    </div>
+
+</div>
+
+    <!-- Заголовок, тема и описание -->
+    <div class="post-body">
+        <h2 class="post-title">{{ post.title }}</h2>
+
+        {% if post.topic %}
+        <div class="post-topic">
+            {{ post.topic }}
+        </div>
+        {% endif %}
+
+        <p class="post-content">{{ post.content }}</p>
+    </div>
+
+
+    
+
+    <!-- Теги -->
+    {% if post.tags.all %}
+    <div class="post-tags">
+        {% for tag in post.tags.all %}
+            <span class="post-tag">#{{ tag.name }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    {% if post.links.all %}
+    <div class="post-links">
+        {% for link in post.links.all %}
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                {{ link.url }}
+            </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Фотографии -->
+    {% with images=post.images.all %}
+        {% if images %}
+        <div class="post-images" data-count="{{ post.images.count }}">
+            {% for image in images %}
+                <img
+                    class="post-image"
+                    src="{{ image.compressed_image.url }}"
+                    alt="Зображення публікації"
+                    loading="lazy"
+                >
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Счётчики: пока показывают нули-заглушки -->
+    <div class="post-stats">
+        <span class="post-stat">
+            <img src="{% static 'post_app/img/likes1.png' %}" alt="">
+            <span aria-hidden="true"></span>
+            <span>120 Вподобань</span>
+        </span>
+
+        <span class="post-stat">
+            <img src="{% static 'post_app/img/likes2.png' %}" alt="">
+            <span aria-hidden="true"></span>
+            <span>120 Вподобань</span>
+        </span>
+
+        <span class="post-stat">
+            <img src="{% static 'post_app/img/views.png' %}" alt="">
+            <span aria-hidden="true"></span>
+            <span>890 Переглядів</span>
+        </span>
+    </div>
+
+</article>
+{% endfor %}
