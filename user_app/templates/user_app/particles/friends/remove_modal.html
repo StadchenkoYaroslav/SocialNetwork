@@ -1,0 +1,21 @@
+<div id="removeFriendModal" class="modal-bg hidden">
+    <form class="card" action="{% url 'friend_action' %}" method="post">
+        {% csrf_token %}
+
+        <h1>Підтвердити дію</h1>
+        <h2>Ви дійсно хочете видалити користувача?</h2>
+
+        <input type="hidden" id="removeInputId" name="user_id">
+        <input type="hidden" id="removeInputType" name="action">
+
+        <div class="modal-buttons">
+            <button type="button" id="resetFriendModal">
+                Скасувати
+            </button>
+
+            <button type="submit">
+                Підтвердити
+            </button>
+        </div>
+    </form>
+</div>

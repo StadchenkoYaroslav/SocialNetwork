@@ -64,4 +64,15 @@ class VerifyCode(models.Model):
             return True
         return False
         
+
+class Friendship(models.Model):
+    status = models.CharField(max_length = 10, default = "pending")
+    from_user = models.ForeignKey(User, on_delete = models.CASCADE, related_name = "sent_friendships")
+    to_user = models.ForeignKey(User, on_delete = models.CASCADE, related_name = "received_friendships")
+    created_at = models.DateTimeField(auto_now_add=True)
     
+    class Meta:
+        unique_together = ("from_user", "to_user")
+    
+    def __str__(self):
+        return f"<Friendship: from - {self.from_user.username}, to - {self.to_user.username}, status - {self.status}>"

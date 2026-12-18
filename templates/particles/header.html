@@ -13,7 +13,7 @@
             <img src = "{% static 'img/posts.svg' %}">
             Мої публікації
         </a>
-        <a href="{% url 'main' %}" class = 'link {% if request.resolver_match.url_name == "friends" %}active-link{% endif %}'>
+        <a href="{% url 'friends' %}" class = 'link {% if request.resolver_match.url_name == "friends" %}active-link{% endif %}'>
             <img src = "{% static 'img/friends.svg' %}">
             Друзі
         </a>

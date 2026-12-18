@@ -1,0 +1,514 @@
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   LEFT NAVIGATION
+========================= */
+
+nav.card {
+    width: 254px;
+    height: 152px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+nav.card button {
+    position: relative;
+    border: none;
+    background: transparent;
+    padding: 0;
+    text-align: left;
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-size: 16px;
+    color: #81818D;
+    cursor: pointer;
+}
+
+nav.card button.active {
+    color: #070A1C;
+    font-weight: 700;
+}
+
+nav.card button.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 63px;
+    height: 2px;
+    background: #543C52;
+}
+
+/* =========================
+   HOME CONTAINER
+========================= */
+
+#friendsHome {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+/* =========================
+   SECTION CARDS
+========================= */
+
+.friends-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 329px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 16px 20px;
+
+    background: #FFFFFF;
+    border: 1px solid #CDCED2;
+    border-radius: 10px;
+}
+
+.friends-card-empty {
+    min-height: 0;
+    height: auto;
+    padding-bottom: 16px;
+}
+
+/* =========================
+   SECTION HEADER
+========================= */
+
+.friends-card-header {
+    width: 100%;
+    height: 18px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+
+    box-sizing: border-box;
+}
+
+.friends-card-header h2 {
+    margin: 0;
+    white-space: nowrap;
+
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 18px;
+
+    color: #070A1C;
+}
+
+.friends-card-header button {
+    flex: 0 0 93px;
+    width: 93px;
+    height: 18px;
+
+    white-space: nowrap;
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 18px;
+    text-align: center;
+
+    color: #543C52;
+    cursor: pointer;
+}
+
+/* =========================
+   USERS GRID
+========================= */
+
+.user-container,
+#friendsSectionList {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+
+    align-content: start;
+    box-sizing: border-box;
+}
+
+/* =========================
+   USER CARD
+========================= */
+
+.user {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 289 / 263;
+
+    container-type: inline-size;
+
+    box-sizing: border-box;
+    padding: 5.536% 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #FFFFFF;
+    border: 1px solid #CDCED2;
+    border-radius: 10px;
+}
+
+/* Profile link */
+
+.user-profile-link {
+    display: block;
+    width: 100%;
+
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Avatar + name + username */
+
+.user-main-info {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8.304cqw;
+}
+
+.user-main-info .avatar {
+    width: 33.218cqw;
+    height: auto;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Username container */
+
+.user-main-info .username-container {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3.46cqw;
+}
+
+.user-main-info .username-container h4 {
+    margin: 0;
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 27px;
+    color: #070A1C;
+    text-align: center;
+}
+
+.user-main-info .username-container p {
+    margin: 0;
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #070A1C;
+    text-align: center;
+}
+
+/* =========================
+   USER BUTTONS
+========================= */
+
+.user .buttons {
+    width: 76.47cqw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5.536cqw;
+}
+
+.user .buttons .action-btn {
+    height: 13.84cqw;
+    box-sizing: border-box;
+
+    padding: 0 5.536cqw;
+    border-radius: 1234px;
+
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-size: 4.844cqw;
+    font-weight: 500;
+    line-height: 20px;
+
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Filled button */
+
+.user .buttons .action-btn:not(.delete-user) {
+    background: #543C52;
+    border: 1px solid #543C52;
+    color: #FFFFFF;
+}
+
+/* Outline button */
+
+.user .buttons .action-btn.delete-user {
+    background: #FFFFFF;
+    border: 1px solid #543C52;
+    color: #543C52;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+.content {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.content::-webkit-scrollbar {
+    display: none;
+}
+
+
+.friends-card.friends-card-empty {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 16px 20px;
+    gap: 0;
+    flex: 0 0 auto;
+}
+
+.friends-card.friends-card-empty .user-container {
+    display: none;
+}
+
+
+
+/* =========================
+   FULL FRIENDS SECTION
+========================= */
+
+#friendsSection {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 20px;
+
+    background: #FFFFFF;
+    border: 1px solid #CDCED2;
+    border-radius: 10px;
+}
+
+/* Header */
+
+.friends-section-header {
+    width: 100%;
+    min-height: 27px;
+    margin-bottom: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.friends-section-header h1 {
+    margin: 0;
+
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 27px;
+
+    color: #070A1C;
+}
+
+#friendsBackHome,
+#friendsBackHomeSection {
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 18px;
+
+    color: #543C52;
+    cursor: pointer;
+}
+
+/* Users grid */
+
+#friendsSectionList {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* Loading */
+
+#friendsLoadLine {
+    width: 100%;
+    height: 2px;
+}
+
+
+.user .buttons a.action-btn {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    pointer-events: auto;
+}
+/* =========================
+   PROFILE USER INFO
+========================= */
+
+#userInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+}
+
+#userInfo .user-main-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+}
+
+#userInfo .user-main-info > img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    min-width: 96px;
+    border-radius: 100%;
+    object-fit: cover;
+}
+
+#userInfo .username-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+#userInfo .username-container h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #070A1C;
+}
+
+#userInfo .username-container p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #070A1C;
+}
+
+#userInfo .account-info {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+#userInfo .account-info span {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+#userInfo .account-info span h5 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #070A1C;
+}
+
+#userInfo .account-info span p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #81818D;
+}
+
+#userInfo .account-info span:nth-child(2) {
+    border-left: 1px solid #CDCED2;
+    border-right: 1px solid #CDCED2;
+}
+
+/* PROFILE BUTTONS */
+
+#userInfo .buttons {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#userInfo .buttons form {
+    margin: 0;
+}
+
+#userInfo .buttons .action-btn {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 1234px;
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+#userInfo .buttons .action-btn:not(.delete-user) {
+    background: #543C52;
+    border: 1px solid #543C52;
+    color: #FFFFFF;
+}
+
+#userInfo .buttons .action-btn.delete-user {
+    background: #FFFFFF;
+    border: 1px solid #543C52;
+    color: #543C52;
+}

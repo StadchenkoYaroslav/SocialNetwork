@@ -1,0 +1,66 @@
+/* Галерея фото в пості (сітка 2 / 3) */
+.post-images {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+    margin-top: 14px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.post-card .post-image,
+.post-card .post-images img {
+    display: block;
+    grid-column: span 2;
+    width: 100%;
+    height: 250px;
+    min-width: 0;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+/* 1 фото */
+.post-images[data-count="1"] .post-image,
+.post-card .post-images[data-count="1"] img {
+    grid-column: span 6;
+    height: 350px;
+}
+
+/* 2 та 4 фото */
+.post-images[data-count="2"] .post-image,
+.post-card .post-images[data-count="2"] img,
+.post-images[data-count="4"] .post-image {
+    grid-column: span 3;
+}
+
+/* 3 фото */
+.post-images[data-count="3"] .post-image {
+    grid-column: span 2;
+}
+
+/* 5 фото: 2 + 3 */
+.post-images[data-count="5"] .post-image:nth-child(-n+2) {
+    grid-column: span 3;
+}
+
+.post-images[data-count="5"] .post-image:nth-child(n+3) {
+    grid-column: span 2;
+}
+
+/* 6+ фото: повторення 2 + 3 */
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+1),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+2),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+6),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+7) {
+    grid-column: span 3;
+}
+
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+3),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+4),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+5),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+8),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+9),
+.post-images:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) .post-image:nth-child(10n+10) {
+    grid-column: span 2;
+}

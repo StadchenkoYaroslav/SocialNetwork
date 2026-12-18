@@ -1,0 +1,28 @@
+.hidden {
+    display: none;
+}
+
+.posts-container,
+#postList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.posts-container {
+    margin-top: 0;
+}
+
+#loadPostLine {
+    width: 100%;
+    height: 0;
+}
+
+.content {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.content::-webkit-scrollbar {
+    display: none;
+}

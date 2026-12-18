@@ -52,23 +52,22 @@
     <div id="loadPostLine"></div>
 
 </div>
-            
-        </article>
-
-</div>
-
 {% include 'post_app/create_post.html' %}
 
 {% endblock %}
 
 
 {% block aside %}
-    {% include 'user_info.html' %}
+    {% include 'particles/user_info.html' %}
 {% endblock %}
 
 
 {% block links %}
-    <link rel="stylesheet" href="{% static 'post_app/css/post.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/css/post_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/css/create_post_preview.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/css/create_post_modal.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/css/post_card.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/css/post_gallery.css' %}">
 {% endblock %}
 
 

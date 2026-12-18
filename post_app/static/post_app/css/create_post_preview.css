@@ -1,0 +1,99 @@
+.create-post-preview {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    align-self: flex-end;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: 120px;
+    padding: 16px;
+    gap: 10px;
+    background-color: #ffffff;
+    border: 1px solid #cdced2;
+    border-radius: 10px;
+}
+
+.create-post-preview__input {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    align-items: flex-start;
+    width: 100%;
+    gap: 8px;
+}
+
+.create-post-preview__input textarea {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 22px;
+    padding: 0;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: #292532;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.create-post-preview__input textarea::placeholder {
+    color: #999999;
+}
+
+.create-post-preview__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: 40px;
+    gap: 10px;
+}
+
+.create-post-preview__emoji {
+    display: flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    border: 1px solid #543c52;
+    border-radius: 190px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.create-post-preview__emoji img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.create-post-preview__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 190px;
+    background: #543c52;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.create-post-preview__button:hover {
+    background: #402d3e;
+}

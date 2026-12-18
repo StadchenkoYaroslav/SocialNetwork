@@ -1,0 +1,97 @@
+{% load static %}
+
+<div class="card" id="userInfo" data-id="{{ profile.id }}">
+    <div class="user-main-info">
+        <img src="{% static 'img/test_avatar.png' %}" alt="">
+
+        <span class="username-container">
+            {% if profile %}
+                <h4>{{ profile.first_name }} {{ profile.last_name }}</h4>
+                <p>@{{ profile.username }}</p>
+            {% else %}
+                <h4>Lina Li</h4>
+                <p>@thelili</p>
+            {% endif %}
+        </span>
+    </div>
+
+    <div class="account-info">
+        <span>
+            <h5>566</h5>
+            <p>Дописи</p>
+        </span>
+
+        <span>
+            <h5>12.1K</h5>
+            <p>Читачі</p>
+        </span>
+
+        <span>
+            <h5>222</h5>
+            <p>Друзі</p>
+        </span>
+    </div>
+
+    {% if profile and friend_status and friend_status != "self" %}
+        <div class="buttons">
+
+            {% if friend_status == "recommendation" %}
+
+                <form action="{% url 'friend_action' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="user_id" value="{{ profile.id }}">
+
+                    <button type="submit" class="action-btn">
+                        Додати
+                    </button>
+                </form>
+
+            {% elif friend_status == "friend" %}
+
+                <button type="button" class="action-btn">
+                    Повідомлення
+                </button>
+
+                <button type="button"
+                        class="action-btn delete-user"
+                        data-type="delete">
+                    Видалити
+                </button>
+
+            {% elif friend_status == "outgoing_request" %}
+                <button type="button" class="action-btn delete-user" data-type="delete">
+                    Відізвати
+                </button>
+
+            {% elif friend_status == "incoming_request" %}
+
+                <form action="{% url 'friend_action' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="accept">
+                    <input type="hidden" name="user_id" value="{{ profile.id }}">
+
+                    <button type="submit" class="action-btn">
+                        Підтвердити
+                    </button>
+                </form>
+
+                <form action="{% url 'friend_action' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="reject">
+                    <input type="hidden" name="user_id" value="{{ profile.id }}">
+
+                    <button type="button"
+                            class="action-btn delete-user"
+                            data-type="reject">
+                        Відхилити
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+    {% endif %}
+</div>
+
+{% include "user_app/particles/friends/remove_modal.html" %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <div id="postList" data-load-url="{% url 'profile' profile.id %}">
+        {% include 'post_app/post_list.html' %}
+        <div id="loadPostLine"></div>
+    </div>
+{% endblock %}
+
+{% block aside %}
+    {% include "particles/user_info.html" with profile=profile friend_status=friend_status %}
+{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'post_app/css/post_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/css/create_post_preview.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/css/create_post_modal.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/css/post_card.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/css/post_gallery.css' %}">
+    <link rel="stylesheet" href="{% static 'user_app/css/friends.css' %}">
+    <link rel="stylesheet" href="{% static 'user_app/css/remove_modal.css' %}">
+{% endblock %}
+
+
+{% block scripts %}
+    {{ block.super }}
+    <script src="{% static 'post_app/js/create_post.js' %}"></script>
+    <script src="{% static 'post_app/js/load_posts.js' %}"></script>
+    <script src="{% static 'post_app/js/profile.js' %}"></script>
+    <script src="{% static 'user_app/js/delete_friend.js' %}"></script>
+{% endblock %}

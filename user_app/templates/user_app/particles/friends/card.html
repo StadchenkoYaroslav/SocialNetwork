@@ -1,0 +1,50 @@
+
+{% load static %}
+
+{% for user in users %}
+    <div class="user" data-id="{{ user.id }}">
+
+        <a href="{% url 'profile' user.id %}" class="user-profile-link">
+            <div class="user-main-info">
+                <img class="avatar" src="{% static 'img/test_avatar.png' %}" alt="">
+
+                <span class="username-container">
+                    <h4>Lina Li</h4>
+                    <p>@{{ user.username }}</p>
+                </span>
+            </div>
+        </a>
+
+        <div class="buttons">
+            {% if section == 'friends' %}
+                <button type="button" class="action-btn">
+                    Повідомлення
+                </button>
+
+                <button type="button" class="action-btn delete-user" data-type="delete">
+                    Видалити
+                </button>
+
+            {% elif section == 'requests' %}
+                <a href="{% url 'profile' user.id %}" class="action-btn">
+                    Підтвердити
+                </a>
+
+                <button type="button" class="action-btn delete-user" data-type="reject">
+                    Відхилити
+                </button>
+
+            {% elif section == 'recommendations' %}
+                <a href="{% url 'profile' user.id %}" class="action-btn">
+                    Додати
+                </a>
+                
+
+                <button type="button" class="action-btn delete-user" data-type="ignore">
+                    Видалити
+                </button>
+            {% endif %}
+        </div>
+
+    </div>
+{% endfor %}

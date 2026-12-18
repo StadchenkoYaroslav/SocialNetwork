@@ -1,0 +1,17 @@
+<div id="friendsHome">
+    {% for key, section in sections.items %}
+        <section class="friends-card{% if not section.users %} friends-card-empty{% endif %}">
+            <div class="friends-card-header">
+                <h2>{{ section.title }}</h2>
+                <button type="button" class="open-section-button"
+                        data-section-link="{{ key }}">
+                    Дивитись всі
+                </button>
+            </div>
+
+            <div class="user-container" data-home-section="{{ key }}">
+                {% include "user_app/particles/friends/card.html" with users=section.users section=key %}
+            </div>
+        </section>
+    {% endfor %}
+</div>

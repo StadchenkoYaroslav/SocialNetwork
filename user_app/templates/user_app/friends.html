@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'user_app/css/friends.css' %}">
+    <link rel="stylesheet" href="{% static 'user_app/css/remove_modal.css' %}">
+{% endblock %}
+
+{% block title %}Друзі{% endblock %}
+
+{% block aside %}
+    {% include "user_app/particles/friends/nav.html" %}
+{% endblock %}
+
+{% block content %}
+    {% include "user_app/particles/friends/home.html" %}
+    {% include "user_app/particles/friends/section.html" %}
+    {% include "user_app/particles/friends/remove_modal.html" %}
+{% endblock %}
+
+
+
+{% block scripts %}
+    {{ block.super }}
+    <script src="{% static 'user_app/js/friends.js' %}"></script>
+    <script src="{% static 'user_app/js/delete_friend.js' %}"></script>
+{% endblock %}

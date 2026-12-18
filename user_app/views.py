@@ -1,19 +1,35 @@
 
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.views.generic import *
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth import login
 from django.conf import settings
 from django.core.mail import send_mail
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpRequest
 from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .models import VerifyCode
+from .utils.get_friend_sections import (
+    get_friend_requests,
+    get_friend_recommendations,
+    get_friends
+)
+from .utils.friend_actions import (
+    add_friend_request,
+    ignore_recommendation,
+    accept_friend_request,
+    delete_friendship,
+    cancel_friend_request,
+    reject_friend_request,
+)
 from .forms import *
 from post_app.models import Post, Tag
-
+from django.views import View
 from django.core.paginator import Paginator
 from django.template.loader import render_to_string
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 
 class RegistrationView(CreateView):
@@ -185,3 +201,110 @@ class MainView(LoginRequiredMixin, TemplateView):
             })
 
         return super().get(request, *args, **kwargs)
+
+    
+
+class FriendsView(LoginRequiredMixin, TemplateView):
+    template_name = "user_app/friends.html"
+    login_url = "auth"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["sections"] = {
+            "requests": {
+                "title": "Запити",
+                "users": get_friend_requests(self.request.user)[:6]
+            },
+            "recommendations": {
+                "title": "Рекомендації",
+                "users": get_friend_recommendations(self.request.user)[:6]
+            },
+            "friends": {
+                "title": "Друзі",
+                "users": get_friends(self.request.user)[:6]
+            },
+        }
+        return context
+
+
+class GetFriendSectionView(View):
+    paginate_by = 5
+
+    def get(self, request: HttpRequest):
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            page_number = request.GET.get("page", 1)
+            section_name = request.GET.get("section", 1)
+
+            users = []
+            if section_name == "requests":
+                users = get_friend_requests(request.user)
+            elif section_name == "recommendations":
+                users = get_friend_recommendations(request.user)
+            elif section_name == "friends":
+                users = get_friends(request.user)
+            else:
+                return JsonResponse({
+                    "success": False,
+                    "has_next": False
+                })
+
+            paginator = Paginator(users, self.paginate_by)
+
+            if int(page_number) > paginator.num_pages:
+                return JsonResponse({
+                    "success": False,
+                    "has_next": False
+                })
+
+            friends_list = paginator.get_page(page_number)
+
+            html = render_to_string(
+                template_name="user_app/particles/friends/card.html",
+                context={
+                    "users": friends_list,
+                    "section": section_name
+                },
+                request=request
+            )
+
+            return JsonResponse({
+                "success": True,
+                "html": html,
+                "has_next": friends_list.has_next()
+            })
+
+        return JsonResponse({
+            "success": False,
+            "has_next": False
+        })
+
+class FriendActionView(LoginRequiredMixin, View):
+
+    def post(self, request, *args, **kwargs):
+        action = request.POST.get("action")
+        user_id = request.POST.get("user_id")
+
+        another_user = get_object_or_404(User, id=user_id)
+
+        if action == "add":
+            add_friend_request(request.user, another_user)
+
+        elif action == "ignore":
+            ignore_recommendation(request.user, another_user)
+
+        elif action == "accept":
+            accept_friend_request(request.user, another_user)
+
+        elif action == "delete":
+            delete_friendship(request.user, another_user)
+
+        elif action == "cancel":
+            cancel_friend_request(request.user, another_user)
+
+        elif action == "reject":
+            reject_friend_request(request.user, another_user)
+
+        else:
+            return JsonResponse({"success": False})
+
+        return JsonResponse({"success": True})
