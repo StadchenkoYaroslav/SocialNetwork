@@ -69,6 +69,7 @@
 {% endblock %}
 
 {% block scripts %}
+    {{ block.super }}
     <script src="{% static 'post_app/js/create_post.js' %}"></script>
     <script src="{% static 'post_app/js/load_posts.js' %}"></script>
 {% endblock %}

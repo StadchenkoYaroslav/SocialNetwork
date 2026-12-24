@@ -2,6 +2,7 @@ let isSending = false
 
 function sendingForm(form, resultFunc){
     form.addEventListener('submit', async function (event){
+        console.log("SUBMIT WORKS")
         event.preventDefault()
         if(isSending == false){
             const formData = new FormData(form)

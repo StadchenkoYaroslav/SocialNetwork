@@ -9,7 +9,13 @@
                 <img class="avatar" src="{% static 'img/test_avatar.png' %}" alt="">
 
                 <span class="username-container">
-                    <h4>Lina Li</h4>
+                    <h4>
+                        {% if user.first_name or user.last_name %}
+                            {{ user.first_name }} {{ user.last_name }}
+                        {% else %}
+                            Lina Li
+                        {% endif %}
+                    </h4>
                     <p>@{{ user.username }}</p>
                 </span>
             </div>

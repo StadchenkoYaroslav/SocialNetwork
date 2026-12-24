@@ -165,3 +165,165 @@ aside {
     background-color: white;
     border-radius: 12px;
 }
+
+
+
+
+
+/* First Entry Modal */
+
+.modal-bg {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #00000081;
+}
+
+/* Form */
+
+#detailUserModel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    width: 490px;
+    min-height: 445px;
+    padding: 24px 44px 44px;
+
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    width: 490px;
+    height: 360px;
+    min-height: unset;
+}
+
+/* Title */
+
+#detailUserModel h2 {
+    margin-bottom: 28px;
+
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    color: #070A1C;
+}
+
+/* Inputs container */
+
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Individual input block */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.form-field label {
+    font-size: 16px;
+    font-weight: 400;
+    color: #070A1C;
+}
+
+.form-field input {
+    width: 100%;
+    height: 42px;
+    padding: 0 16px;
+
+    border: 1px solid #CDCED2;
+    border-radius: 10px;
+    outline: none;
+
+    background-color: #FFFFFF;
+    font-size: 16px;
+    color: #070A1C;
+}
+
+.form-field input::placeholder {
+    color: #92929A;
+}
+
+.form-field input:focus {
+    border-color: #543C52;
+}
+
+/* Button */
+
+#detailUserModel button {
+    align-self: flex-end;
+    margin-top: 24px;
+
+    min-width: 112px;
+    height: 40px;
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 40px;
+
+    background-color: #543C52;
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#detailUserModel button:hover {
+    background-color: #6B5069;
+}
+
+/* Responsive */
+
+@media (max-width: 550px) {
+    #detailUserModel {
+        width: calc(100% - 32px);
+        min-height: auto;
+        padding: 24px;
+    }
+
+    #detailUserModel h2 {
+        font-size: 26px;
+    }
+}
+
+
+/* Username input with @ */
+
+.username-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.username-input span {
+    position: absolute;
+    left: 16px;
+
+    font-size: 16px;
+    color: #92929A;
+}
+
+.username-input input {
+    padding-left: 38px;
+}
+
+#detailUserModel input {
+    padding: 0 16px;
+}

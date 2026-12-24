@@ -42,9 +42,16 @@
                 const data = await response.json()
 
                 if (data.success) {
+
+                    if (data.redirect_url) {
+                        window.location.href = data.redirect_url
+                        return
+                    }
+
                     resultFunc(data)
+
                 } else {
-                    console.error("Действие не выполнено:", data)
+                    console.error("Дія не виконана:", data)
                 }
 
             } catch (error) {
@@ -108,7 +115,7 @@
         if (!container) return
 
         container.querySelectorAll(
-            ".user form:not([data-ajax-bound])"
+            "form:not([data-ajax-bound])"
         ).forEach((form) => {
             form.dataset.ajaxBound = "true"
 
@@ -124,6 +131,7 @@
     // Открытие кнопок на динамически загруженных карточках
     createDeleteButtonEvent()
     bindFriendForms(friendsHomeElement)
+    bindFriendForms(document.querySelector("#userInfo"))
     updateFriendsCards()
 
     if (friendsSectionListElement) {

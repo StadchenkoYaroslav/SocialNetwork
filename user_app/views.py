@@ -7,6 +7,9 @@ from django.conf import settings
 from django.core.mail import send_mail
 from django.http import JsonResponse, HttpRequest
 from django.contrib.auth.mixins import LoginRequiredMixin
+from profile_app.models import Profile
+
+from profile_app.models import Profile
 
 from .models import VerifyCode
 from .utils.get_friend_sections import (
@@ -25,6 +28,7 @@ from .utils.friend_actions import (
 from .forms import *
 from post_app.models import Post, Tag
 from django.views import View
+from django.urls import reverse
 from django.core.paginator import Paginator
 from django.template.loader import render_to_string
 from django.contrib.auth import get_user_model
@@ -39,6 +43,7 @@ class RegistrationView(CreateView):
         user = form.save(commit=False)
         user.is_active = False
         user.save()
+        Profile.objects.create(user=user)
 
         verify_code = VerifyCode.objects.create(
             code=0,
@@ -46,13 +51,20 @@ class RegistrationView(CreateView):
         )
         verify_code.generate_code()
 
-        send_mail(
-            subject="Verify code",
-            message=f"Your code: {verify_code.code}",
-            from_email=settings.EMAIL_HOST_USER,
-            recipient_list=[user.email],
-            fail_silently=True
-        )
+        try:
+            send_mail(
+                subject="Verify code",
+                message=f"Your code: {verify_code.code}",
+                from_email=settings.EMAIL_HOST_USER,
+                recipient_list=[user.email],
+                fail_silently=False
+            )
+        except Exception as error:
+            print("EMAIL ERROR:", error)
+            return JsonResponse({
+                "success": False,
+                "message": "Не вдалося надіслати код підтвердження."
+            }, status=500)
 
         self.request.session["email"] = user.email
 
@@ -124,6 +136,24 @@ class VerifyCodeView(FormView):
             "errors": form.errors.get_json_data()
         })
 
+class FirstEntryView(LoginRequiredMixin, FormView):
+    form_class = FirstEntryForm
+    http_method_names = ["post"]
+
+    def form_valid(self, form):
+        user = self.request.user
+
+        user.username = form.cleaned_data.get("username")
+        user.save()
+
+        profile, created = Profile.objects.get_or_create(user=user)
+        profile.pseudonym = form.cleaned_data.get("pseudonym")
+        profile.save()
+
+        return JsonResponse({"success": True})
+
+    def form_invalid(self, form):
+        return JsonResponse({"success": False, "errors": form.errors})
 
 class AuthView(TemplateView):
     template_name = "user_app/auth.html"
@@ -307,4 +337,7 @@ class FriendActionView(LoginRequiredMixin, View):
         else:
             return JsonResponse({"success": False})
 
-        return JsonResponse({"success": True})
+        return JsonResponse({
+            "success": True,
+            "redirect_url": reverse("friends") if action in ["add", "accept"] else None
+        })

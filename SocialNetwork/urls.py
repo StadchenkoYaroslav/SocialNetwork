@@ -24,6 +24,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('user_app.urls')),
     path('posts/', include("post_app.urls")),
+    path("settings/", include("profile_app.urls")),
 ]
 
 

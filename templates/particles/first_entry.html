@@ -1,0 +1,44 @@
+
+{% load static %}
+
+{% if user.is_authenticated and not user.username %}
+    <div class="modal-bg" id="firstEntryModalBG">
+        <form id="detailUserModel" action="{% url 'first_entry' %}" method="post">
+            {% csrf_token %}
+
+            <h2>Додай деталі про себе</h2>
+
+            <div class="form-fields">
+
+                <div class="form-field">
+                    <label for="pseudonym">Псевдонім автора</label>
+                    <input
+                        type="text"
+                        id="pseudonym"
+                        name="pseudonym"
+                        placeholder="Введіть Псевдонім автора"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="username">Ім’я користувача</label>
+
+                    <div class="username-input">
+                        
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="@"
+                            required
+                        >
+                    </div>
+
+            </div>
+
+            <button type="submit">Продовжити</button>
+        </form>
+    </div>
+
+    <script src="{% static 'js/first_entry.js' %}"></script>
+{% endif %}

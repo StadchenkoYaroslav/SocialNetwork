@@ -1,4 +1,4 @@
-
+from profile_app.models import Profile
 from django import forms
 from django.contrib.auth.forms import (
     UserCreationForm,
@@ -53,3 +53,42 @@ class VerifyCodeForm(forms.Form):
         widget=forms.TextInput(),
         label="Код підтвердження"
     )
+
+class FirstEntryForm(forms.ModelForm):
+    pseudonym = forms.CharField(
+        max_length=200,
+        required=True,
+        widget=forms.TextInput(),
+        label="Псевдонім"
+    )
+
+    class Meta:
+        model = User
+        fields = ['username']
+
+    def clean_username(self):
+        username = self.cleaned_data.get('username')
+
+        if not username:
+            raise forms.ValidationError("Введіть ім'я користувача")
+
+        username = username.strip()
+
+        if User.objects.filter(username__iexact=username).exists():
+            raise forms.ValidationError(
+                "Користувач з таким ім'ям вже існує"
+            )
+
+        return username
+
+    def clean_pseudonym(self):
+        pseudonym = self.cleaned_data.get('pseudonym')
+
+        if pseudonym and pseudonym.strip() and Profile.objects.filter(
+            pseudonym__iexact=pseudonym.strip()
+        ).exists():
+            raise forms.ValidationError(
+                "Користувач з таким псевдонімом вже існує"
+            )
+
+        return pseudonym

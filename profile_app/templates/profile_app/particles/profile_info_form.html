@@ -1,0 +1,36 @@
+<section class="card">
+    <h2>Інформація профілю</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ profile_info_form.as_p }}
+        <button type="submit">Зберегти</button>
+    </form>
+</section>
+<section class="card">
+    <h2>Аватар</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ avatar_form.as_p }}
+        <button type="submit">Зберегти</button>
+    </form>
+</section>
+<section class="card">
+    <h2>Підпис</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ signature_form.as_p }}
+        <button type="submit">Зберегти</button>
+    </form>
+</section>
+<section class="card">
+    <h2>Обліковий запис</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ account_form.as_p }}
+        <button type="submit">Зберегти</button>
+    </form>
+</section>
